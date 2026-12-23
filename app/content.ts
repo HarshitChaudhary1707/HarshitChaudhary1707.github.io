@@ -13,9 +13,19 @@ export const portfolio = {
     {value:"Up to 80%", label:"Fewer formulation experiment cycles", project:"Ultraceuticals", target:"pharma"}
   ],
   projects: [
-    {id:"cybergan", title:"CyberGAN", field:"Reinforcement learning", date:"May 2026", problem:"Can a defender learn to block attacks while its opponent learns alongside it?", built:"Co-evolving Red and Blue PPO agents trained over 300 epochs. A real-time dashboard tracks ELO ratings, with self-healing and automated incident response.", outcome:"Deployed Blue as a live SOC agent. It achieved a 100% block rate on 62 WAF patterns. Recorded ELO ratings were Blue 1372 and Red 628."},
-    {id:"drone", title:"GPS-Denied Drone", field:"Autonomous robotics", date:"Jan – Mar 2026", problem:"How can a drone land precisely without GPS?", built:"An eight-state mission controller uses AprilTag pose estimation on a Raspberry Pi 4B and Pixhawk 6C Mini.", outcome:"Achieved landing accuracy under 15 cm. The project cleared through Round 2 of IROC-U 2026."},
-    {id:"kirana", title:"Kirana Saathi", field:"Edge AI", date:"Jun 2026", problem:"How can a shopkeeper manage credit and stock in Gujarati while offline?", built:"A Gujarati-first retail assistant built on Qwen2.5, with tool calling for day-to-day shop operations.", outcome:"The assistant handles credit ledger entries, reorder alerts and customer queries offline."}
+    {id:"cybergan", links:[{label:"View SOC dashboard", href:"https://github.com/HarshitChaudhary1707/CyberGan/blob/main/dashboard.png"}], title:"CyberGAN", field:"Reinforcement learning", date:"May 2026", problem:"Can a defender learn to block attacks while its opponent learns alongside it?", built:"Co-evolving Red and Blue PPO agents trained over 300 epochs. A real-time dashboard tracks ELO ratings, with self-healing and automated incident response.", outcome:"Deployed Blue as a live SOC agent. It achieved a 100% block rate on 62 WAF patterns. Recorded ELO ratings were Blue 1372 and Red 628."},
+    {id:"drone", links:[{label:"View on GitHub", href:"https://github.com/HarshitChaudhary1707/Drone-gps-denied"}], title:"GPS-Denied Drone", field:"Autonomous robotics", date:"Jan – Mar 2026", problem:"How can a drone land precisely without GPS?", built:"An eight-state mission controller uses AprilTag pose estimation on a Raspberry Pi 4B and Pixhawk 6C Mini.", outcome:"Achieved landing accuracy under 15 cm. The project cleared through Round 2 of IROC-U 2026."},
+    {id:"kirana", links:[{label:"View on GitHub", href:"https://github.com/HarshitChaudhary1707/kirana-saathi"}], title:"Kirana Saathi", field:"Edge AI", date:"Jun 2026", problem:"How can a shopkeeper manage credit and stock in Gujarati while offline?", built:"A Gujarati-first retail assistant built on Qwen2.5, with tool calling for day-to-day shop operations.", outcome:"The assistant handles credit ledger entries, reorder alerts and customer queries offline."},
+    {
+      id: "semantic-doc", title: "Semantic DOC.AI", field: "Retrieval-augmented generation", date: "Jul 2026",
+      problem: "How can readers check a document assistant’s answer against the original text?",
+      built: "A FastAPI assistant indexes PDF pages and text files in SQLite. NumPy ranks matching passages, and the chat interface streams answers with clickable citations.",
+      outcome: "Readers can open a citation to see the supporting passage and page number alongside the answer.",
+      links: [
+        {label: "View on GitHub", href: "https://github.com/HarshitChaudhary1707/Semantic-RAG"},
+        {label: "Watch demo (1 min)", href: "https://github.com/HarshitChaudhary1707/Semantic-RAG/blob/main/compressed_demo.mp4"}
+      ]
+    }
   ],
   experience: [
     {id:"police", org:"Gujarat Police", role:"AI & Technology Research Intern", unit:"Office of the DGP (Training)", date:"Nov 2026 – present", body:"Appointed under Project SPANDAN to research AI for police training effectiveness. Working with the Training Division and Gujarat Police Academy, Karai, on evaluation methods and technical frameworks. Preparing findings for the Gujarat Police Journal."},

@@ -80,3 +80,5 @@ summary p{text-wrap:pretty}
 }
 .heroEmail{min-width:0;overflow-wrap:anywhere}
 h2,h3,.metrics small{overflow-wrap:anywhere}
+.project-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px}
+.project-links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}

@@ -13,7 +13,10 @@ export default function Page() {
     <Graph/>
   </section>
   <div className="metrics">{p.evidence.map(m=><a key={m.target} href={"#"+m.target}><small>{m.project}</small><strong>{m.value}</strong><span>{m.label}</span><i className="metricArrow" aria-hidden="true">↘</i></a>)}</div>
-  <section id="projects" className="section"><h2>{ui.selected}</h2><div className="projects">{p.projects.map(item=><details id={"project-"+item.id} key={item.id}><summary><div><small>{item.field}</small><h3>{item.title}</h3><p>{item.problem}</p></div><time>{item.date}</time><span className="expand" aria-hidden="true"/></summary><div className="details">{[[ui.built,item.built],[ui.outcome,item.outcome]].map(([label,body])=><div key={label}><h4>{label}</h4><p>{body}</p></div>)}</div></details>)}</div></section>
+  <section id="projects" className="section"><h2>{ui.selected}</h2><div className="projects">{p.projects.map(item=><details id={"project-"+item.id} key={item.id}><summary><div><small>{item.field}</small><h3>{item.title}</h3><p>{item.problem}</p></div><time>{item.date}</time><span className="expand" aria-hidden="true"/></summary><div className="details">{[[ui.built,item.built],[ui.outcome,item.outcome]].map(([label,body])=><div key={label}><h4>{label}</h4><p>{body}</p></div>)}
+    <div className="project-links">{item.links.map(link=>(
+      <a key={link.href} href={link.href} aria-label={item.title+" — "+link.label}>{link.label} <Arrow out/></a>
+    ))}</div></div></details>)}</div></section>
   <section id="experience" className="section"><h2>{ui.experience}</h2><p className="about">{p.about}</p>{p.experience.map(e=><article className="position" key={e.id} id={e.id}><div><time>{e.date}</time><h3>{e.org}</h3><small>{e.unit}</small></div><div><h4>{e.role}</h4><p>{e.body}</p></div></article>)}</section>
   <section className="section"><h2>{ui.skills}</h2><div className="skillgrid">{p.skills.map(([group,list])=><div key={group}><h3>{group}</h3><p>{list}</p></div>)}</div></section>
   <section className="section"><h2>{ui.background}</h2><div className="background">{p.background.map(([label,date,body])=><article key={label}><small>{date}</small><h3>{label}</h3><p>{body}</p></article>)}</div></section>
