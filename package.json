@@ -1,0 +1,35 @@
+{
+  "name": "harshit-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "next build --webpack",
+    "dev": "next dev",
+    "preview": "serve out"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alphabeast1707/Alphabeast1707.github.io.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Alphabeast1707/Alphabeast1707.github.io/issues"
+  },
+  "homepage": "https://github.com/Alphabeast1707/Alphabeast1707.github.io#readme",
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "framer-motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "serve": "^14.2.8",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
