@@ -80,14 +80,3 @@ summary p{text-wrap:pretty}
 }
 .heroEmail{min-width:0;overflow-wrap:anywhere}
 h2,h3,.metrics small{overflow-wrap:anywhere}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mesh-orbit {
-    transform-origin: 210px 145px;
-    animation: orbit 32s linear infinite;
-  }
-  @keyframes orbit {
-    from { transform: scale(.9) rotate(0turn); }
-    to { transform: scale(.9) rotate(1turn); }
-  }
-}

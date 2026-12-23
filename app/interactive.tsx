@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { portfolio } from "./content";
 
@@ -35,22 +35,87 @@ export function Theme() {
   }}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{light?<path d="M20 14.7A8.8 8.8 0 0 1 9.3 4 8.8 8.8 0 1 0 20 14.7Z"/>:<><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></>}</svg></button>;
 }
 
-// Project a twisted toroidal mesh into two dimensions. Depth controls density and contrast.
-const rings=58, strands=16;
-const mesh=Array.from({length:rings},(_,i)=>Array.from({length:strands},(_,j)=>{
-  const a=2*Math.PI*i/rings, b=2*Math.PI*j/strands + a*2, r=112+37*Math.cos(b);
-  const x=r*Math.cos(a), y=r*Math.sin(a), z=35*Math.sin(b)+26*Math.sin(a*2);
-  const v=y*.55-z*.84;
-  return {x:210+x*.86-v*.51,y:145+x*.51+v*.86, depth:y*.84+z*.55};
-}));
-const layers=Array.from({length:8},()=>({edges:"",nodes:""}));
-const xy=(point:{x:number,y:number})=>point.x.toFixed(1)+","+point.y.toFixed(1);
-mesh.forEach((ring,i)=>ring.forEach((pt,j)=>{
-  const layer=layers[Math.min(7,Math.max(0,Math.floor((pt.depth+155)/310*8)))];
-  layer.edges+="M"+xy(pt)+"L"+xy(mesh[(i+1)%rings][j]);
-  if(i%2===0)layer.edges+="M"+xy(pt)+"L"+xy(ring[(j+1)%strands]);
-  if((i+j)%4===0)layer.nodes+="M"+xy(pt)+"h.1";
-}));
+// Each ring follows the head along the same figure eight with a short delay.
+const tau = 2 * Math.PI;
+const sections = 48;
+const sides = 12;
+const loopDuration = 14000;
+
+function snakePaths(phase: number) {
+  const rings = Array.from({length: sections}, (_, i) => {
+    const along = i / (sections - 1);
+    const t = phase - along * 3.85;
+    const cx = 210 + 151 * Math.sin(t);
+    const cy = 145 + 72 * Math.sin(2 * t);
+    const dx = 151 * Math.cos(t);
+    const dy = 144 * Math.cos(2 * t);
+    const length = Math.hypot(dx, dy);
+    const nose = Math.min(1, Math.sqrt(along * 18));
+    const radius = 1 + 20 * nose * Math.pow(1 - along, .55);
+    return Array.from({length: sides}, (_, j) => {
+      const angle = tau * j / sides + along * .8;
+      const offset = radius * Math.cos(angle);
+      const x = cx - dy / length * offset;
+      const y = cy + dx / length * offset + radius * .42 * Math.sin(angle);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    });
+  });
+  let hoops = "", rails = "", nodes = "";
+  for (let i = 0; i < sections; i++) {
+    hoops += "M" + rings[i].join("L") + "Z";
+    if (i % 3 === 0) {
+      for (let j = 0; j < sides; j += 3) nodes += "M" + rings[i][j] + "h.1";
+    }
+  }
+  for (let j = 0; j < sides; j++) rails += "M" + rings.map(ring => ring[j]).join("L");
+  return [hoops, rails, nodes];
+}
+const restingPaths = snakePaths(1.8);
+
+function SnakeMesh() {
+  const group = useRef<SVGGElement>(null);
+  useEffect(() => {
+    const element = group.current;
+    if (!element) return;
+    const paths = element.querySelectorAll("path");
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false, frame = 0, elapsed = 0, previous = 0;
+    const draw = (values: string[]) => values.forEach((value, i) => paths[i].setAttribute("d", value));
+    function tick(now: number) {
+      if (!previous) previous = now;
+      const delta = now - previous;
+      if (delta >= 1000 / 30) {
+        elapsed = (elapsed + delta) % loopDuration;
+        previous = now;
+        draw(snakePaths(1.8 + tau * elapsed / loopDuration));
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      previous = 0;
+      if (preference.matches) {
+        elapsed = 0;
+        draw(restingPaths);
+      } else if (visible && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    const observer = new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; sync();});
+    observer.observe(element);
+    preference.addEventListener("change",sync);
+    document.addEventListener("visibilitychange",sync);
+    return () => {
+      observer.disconnect();
+      preference.removeEventListener("change",sync);
+      document.removeEventListener("visibilitychange",sync);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return <g ref={group} className="snake-mesh" stroke="currentColor">
+    <path d={restingPaths[0]} opacity=".48" strokeWidth=".75"/>
+    <path d={restingPaths[1]} opacity=".78" strokeWidth=".85"/>
+    <path d={restingPaths[2]} strokeWidth="2.6" strokeLinecap="round"/>
+  </g>;
+}
 export function Graph() {
   const reduce=useReducedMotion(), x=useMotionValue(0), y=useMotionValue(0);
   const dx=useSpring(x,{stiffness:100,damping:24}),dy=useSpring(y,{stiffness:100,damping:24});
@@ -60,7 +125,7 @@ export function Graph() {
   }} onPointerLeave={()=>{x.set(0);y.set(0)}}>
     <svg viewBox="0 0 420 290" fill="none"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="currentColor" opacity=".22"/></pattern></defs>
     <rect x="0" y="0" width="420" height="290" fill="url(#dots)"/>
-    <motion.g style={reduce?{}:{x:dx,y:dy}}><g className="mesh-orbit">{layers.map((layer,i)=><g key={i} opacity={.28+i*.09}><path d={layer.edges} stroke="currentColor" strokeWidth=".7"/><path d={layer.nodes} stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"/></g>)}</g></motion.g>
+    <motion.g style={reduce?{}:{x:dx,y:dy}}><SnakeMesh/></motion.g>
     </svg>
   </div>
 }
