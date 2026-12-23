@@ -8,12 +8,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Alphabeast1707/Alphabeast1707.github.io.git"
+    "url": "git+https://github.com/HarshitChaudhary1707/HarshitChaudhary1707.github.io.git"
   },
   "bugs": {
-    "url": "https://github.com/Alphabeast1707/Alphabeast1707.github.io/issues"
+    "url": "https://github.com/HarshitChaudhary1707/HarshitChaudhary1707.github.io/issues"
   },
-  "homepage": "https://github.com/Alphabeast1707/Alphabeast1707.github.io#readme",
+  "homepage": "https://github.com/HarshitChaudhary1707/HarshitChaudhary1707.github.io#readme",
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",

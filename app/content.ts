@@ -2,9 +2,9 @@ export const portfolio = {
   name: "Harshit Chaudhary", initials: "HC", role: "AI & ML Engineer", location: "Gandhinagar, India",
   statement: "I turn AI research into deployed systems.",
   about: "I research and build production AI systems, spanning police training technology, Bayesian active learning for pharma, and autonomous robotics.",
-  email: "chaudharyharshit1775@gmail.com", github: "https://github.com/Alphabeast1707",
+  email: "chaudharyharshit1775@gmail.com", github: "https://github.com/HarshitChaudhary1707",
   linkedin: "https://www.linkedin.com/in/harshit-chaudhary-33b8141ab/", resume: "/resume.pdf",
-  url: "https://alphabeast1707.github.io", title: "Harshit Chaudhary | AI & ML Engineer",
+  url: "https://harshitchaudhary1707.github.io", title: "Harshit Chaudhary | AI & ML Engineer",
   nav: [["Projects","projects"],["Experience","experience"],["Contact","contact"]],
   ui: { home:"Home", navigation:"Main navigation", skip:"Skip to content", theme:"Light mode", projects:"View projects", resume:"Download resume", github:"GitHub", linkedin:"LinkedIn", selected:"Selected projects", experience:"Experience", skills:"Technical skills", background:"Leadership & education", contact:"Contact", about:"About", built:"Implementation", outcome:"Outcome", top:"Back to top" },
   evidence: [
